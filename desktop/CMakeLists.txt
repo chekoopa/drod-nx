@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.15)
+project(drod_pc CXX)
+file(GLOB SRC DRODLib/*.cpp BackEndLib/*.cpp FrontEndLib/*.cpp DROD/*.cpp jsoncpp-1.9.6/src/lib_json/*.cpp)
+list(FILTER SRC EXCLUDE REGEX "/(Internet|PostData|TheoraPlayer).cpp$")
+add_executable(drodpc ${SRC} offline.cpp pad.cpp library.cpp)
+target_include_directories(drodpc PRIVATE . ../metakit-079ae8b/include C:/msys64/mingw64/include/SDL2 jsoncpp-1.9.6/include)
+target_compile_options(drodpc PRIVATE -std=gnu++17 -w -fpermissive -DWIN32 -DNOMINMAX -D_UNICODE -DUNICODE -DNDEBUG -DUSE_SDL_MIXER -ffunction-sections -fdata-sections)
+target_link_libraries(drodpc PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../build/src/libmk4_static.a" expat png jpeg z mingw32 SDL2main SDL2_ttf SDL2_mixer SDL2 shlwapi winmm shell32 ole32 comdlg32 -Wl,--gc-sections)
